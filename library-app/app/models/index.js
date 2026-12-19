@@ -22,4 +22,14 @@ db.editions = require("./edition.model.js")(sequelize, Sequelize);
 db.tariffs = require("./tariff.model.js")(sequelize, Sequelize);
 db.issuances = require("./issuance.model.js")(sequelize, Sequelize);
 
+// Связи (внешние ключи)
+db.sections.belongsTo(db.sections, { foreignKey: "id_base_sec", targetKey: "id_section" });
+db.sections.hasMany(db.sections, { foreignKey: "id_base_sec", sourceKey: "id_section" });
+
+db.editions.belongsTo(db.sections, { foreignKey: "id_section", targetKey: "id_section" });
+db.sections.hasMany(db.editions, { foreignKey: "id_section", sourceKey: "id_section" });
+
+db.issuances.belongsTo(db.tariffs, { foreignKey: "id_tariff", targetKey: "id_tariff" });
+db.tariffs.hasMany(db.issuances, { foreignKey: "id_tariff", sourceKey: "id_tariff" });
+
 module.exports = db;
