@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 const db = require("./app/models");
-db.sequelize.sync({ force: true })
+db.sequelize.sync()
   .then(() => console.log("Synced db."))
   .catch((err) => console.log("Failed to sync db: " + err.message));
 
@@ -17,8 +17,10 @@ app.get("/", (req, res) => {
   res.json({ message: "Welcome to online-library application." });
 });
 
-const PORT = process.env.NODE_DOCKER_PORT || 8080;
+require("./app/routes/section.routes")(app);
 require("./app/routes/edition.routes")(app);
+
+const PORT = process.env.NODE_DOCKER_PORT || 8080;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}.`);
 });

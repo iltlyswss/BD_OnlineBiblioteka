@@ -3,15 +3,20 @@ const Edition = db.editions;
 const QueryTypes = db.Sequelize.QueryTypes;
 
 exports.create = (req, res) => {
-  if (!req.body.title) {
-    res.status(400).send({ message: "Title can not be empty!" });
+  if (!req.body.name || !req.body.isbn || !req.body.publisher || !req.body.id_section) {
+    res.status(400).send({
+      message: "Fields name, isbn, publisher and id_section are required!"
+    });
     return;
   }
 
   const edition = {
-    title: req.body.title,
-    author: req.body.author || null,
-    id_section: req.body.id_section || null
+    name: req.body.name,
+    isbn: req.body.isbn,
+    id_section: req.body.id_section,
+    reg_number: req.body.reg_number || null,
+    publisher: req.body.publisher,
+    description: req.body.description || null
   };
 
   Edition.create(edition)
