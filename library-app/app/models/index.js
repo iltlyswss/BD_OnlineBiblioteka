@@ -1,27 +1,25 @@
-﻿const dbConfig = require("../config/db.config.js");
-const Sequelize = require("sequelize");
+﻿require("dotenv").config();
 
-const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
-  host: dbConfig.HOST,
-  dialect: dbConfig.dialect,
-  port: dbConfig.port,
-  pool: {
-    max: dbConfig.pool.max,
-    min: dbConfig.pool.min,
-    acquire: dbConfig.pool.acquire,
-    idle: dbConfig.pool.idle
-  }
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+app.use(cors({ origin: "http://localhost:8081" }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+const db = require("./app/models");
+db.sequelize.sync()
+  .then(() => console.log("Synced db."))
+  .catch((err) => console.log("Failed to sync db: " + err.message));
+
+app.get("/", (req, res) => {
+  res.json({ message: "Welcome to online-library application." });
 });
 
-const db = {};
-db.Sequelize = Sequelize;
-db.sequelize = sequelize;
-
-db.sections = require("./section.model.js")(sequelize, Sequelize);
-db.editions = require("./edition.model.js")(sequelize, Sequelize);
-db.tariffs = require("./tariff.model.js")(sequelize, Sequelize);
-db.issuances = require("./issuance.model.js")(sequelize, Sequelize);
-
-require("./references.model.js")(db);
-
-module.exports = db;
+const PORT = process.env.NODE_DOCKER_PORT || 8080;
+require("./app/routes/section.routes")(app);
+app.listen(PORT, () => {
+  require("./app/routes/section.routes")(app);
+  require("./app/routes/edition.routes")(app);
+});
