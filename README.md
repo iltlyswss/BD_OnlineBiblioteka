@@ -1,12 +1,10 @@
-# BD_OnlineBiblioteka
+# Online-Library API (`library-app`)
 
-Учебный проект по дисциплине «Проектирование баз данных».
+Учебный проект, демонстрирующий взаимодействие веб-приложения на **Node.js / Express** и базы данных **PostgreSQL** с использованием ORM **Sequelize**. Включает контейнеризацию через **Docker Compose**, пользовательские SQL-запросы и интерактивную документацию **Swagger (OpenAPI 3.0)**.
 
-## Описание
-Реализация базы данных и backend-среды для предметной области «Онлайн-библиотека»:
-- сущности: разделы литературы, издания, тарифные планы, выдачи и таблицы связей (M:N);
-- стек: PostgreSQL в Docker, Node.js (Express, Sequelize), Docker Compose.
+## Инструкции по установке
 
-## Автор
-iltlyswss
-Велиуллаева Медине и-1-25
+1. Клонируйте репозиторий и перейдите в папку проекта:
+```bash
+git clone [https://github.com/iltlyswss/BD_OnlineBiblioteka.git](https://github.com/iltlyswss/BD_OnlineBiblioteka.git)
+cd library-project
